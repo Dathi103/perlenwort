@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perlenwort</title>
+    <style>
+        :root {
+            --bg: #1b1b1f;
+            --surface: #120c20;
+            --border: #3b2766;
+            --box: #20172f;
+            --violet: #8b5cf6;
+            --violet-light: #c4b5fd;
+            --text: #e9e2ff;
+            --error: #ff7a9c;
+            color-scheme: dark;
+        }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Make sure the hidden attribute wins over display rules below */
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Question, input and button centered horizontally and vertically */
+        #question {
+            display: grid;
+            justify-items: start;    /* content is left aligned */
+            gap: 0.5em;
+            box-sizing: border-box;           
+            max-width: calc(100vw - 2em);
+            padding: 1.5em;
+            background: var(--box);
+            border: 2px solid var(--violet);
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.25);
+        }
+
+        #question > span:first-child {
+            font-size: 1.4em;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--violet-light);
+            text-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+        }
+
+        /* Input and button side by side */
+        .answer {
+            display: flex;
+            gap: 0.5em;
+        }
+
+        input, button {
+            font: inherit;
+            padding: 0.55em 0.8em;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
+        }
+
+        button {
+            background: linear-gradient(135deg, #7c3aed, #5b21b6);
+            color: #fff;
+            border: 1px solid #8b5cf6;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:focus-visible {
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Image as large as possible while fully visible */
+        #gumbus {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            object-fit: contain;
+        }
+
+        /* Space for the error message is always reserved (1 line),
+           so nothing moves when it appears */
+        #wrong {
+            color: var(--error);
+            white-space: nowrap;
+            height: 1.2em;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div id="question">
+        <span>Wie lautet das Perlenwort?</span>
+        <form class="answer" onsubmit="event.preventDefault(); check_solution()">
+            <input type="text" id="solution">
+            <button type="submit">Lösen</button>
+        </form>
+        <span id="wrong"></span>
+    </div>
+    <img id="gumbus" hidden=true src="gumbus.webp">
+    <script>
+        function check_solution() {
+            const text = document.getElementById("solution").value.trim().toLowerCase();
+
+            let encoded;
+            try {
+                encoded = btoa(text);
+            } catch (e) {
+                encoded = null;
+            }
+
+            if (encoded === "Z3VtYnVz") {
+                show_image();
+            } else {
+                document.getElementById("wrong").textContent = "Leider nicht richtig. Versuch's nochmal.";
+            }
+        }
+        function show_image() {
+            let q = document.getElementById("question");
+            q.hidden = true;
+            let image = document.getElementById("gumbus");
+            image.hidden = false;
+        }
+    </script>
+</body>
+</html>
